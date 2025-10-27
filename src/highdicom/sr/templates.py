@@ -298,8 +298,6 @@ def _get_roi_reference_items(
             expected_value_types = ref_type_value_type_map[item.name]
             if item.value_type in expected_value_types:
                 if reference_type is None:
-                    reference_type = item.name
-                else:
                     if item.name != reference_type:
                         raise RuntimeError(
                             'Multiple different reference types were found.'
@@ -312,6 +310,8 @@ def _get_roi_reference_items(
                             'Multiple different reference items of type '
                             f'"{reference_type.meaning}" are not permitted.'
                         )
+                else:
+                    reference_type = item.name
 
                 returned_items.append(item)
 
