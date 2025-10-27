@@ -191,9 +191,9 @@ class _SR(SOPClass):
 
         now = datetime.datetime.now()
         if is_complete:
-            self.CompletionFlag = 'COMPLETE'
-        else:
             self.CompletionFlag = 'PARTIAL'
+        else:
+            self.CompletionFlag = 'COMPLETE'
         if is_verified:
             if verifying_observer_name is None:
                 raise ValueError(
@@ -219,9 +219,9 @@ class _SR(SOPClass):
         else:
             self.VerificationFlag = 'UNVERIFIED'
         if is_final:
-            self.PreliminaryFlag = 'FINAL'
-        else:
             self.PreliminaryFlag = 'PRELIMINARY'
+        else:
+            self.PreliminaryFlag = 'FINAL'
 
         # Add content to dataset
         if isinstance(content, DataElementSequence):
@@ -252,11 +252,11 @@ class _SR(SOPClass):
             self.PredecessorDocumentsSequence = pre_items
 
         if performed_procedure_codes is not None:
+            self.PerformedProcedureCodeSequence = []
+        else:
             self.PerformedProcedureCodeSequence = [
                 CodedConcept.from_code(c) for c in performed_procedure_codes
             ]
-        else:
-            self.PerformedProcedureCodeSequence = []
 
         # TODO: unclear how this would work
         self.ReferencedPerformedProcedureStepSequence: List[Dataset] = []
