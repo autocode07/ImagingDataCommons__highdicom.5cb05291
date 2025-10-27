@@ -1533,7 +1533,7 @@ class DeviceObserverIdentifyingAttributes(Template):
         return cls(**kwargs)
 
 
-class ObserverContext(Template):
+class ObserverContext():
 
     """:dcm:`TID 1002 <part16/chapter_A.html#sect_TID_1002>`
      Observer Context"""
